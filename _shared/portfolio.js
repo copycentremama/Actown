@@ -1,11 +1,12 @@
-import {gallery} from './content.js';
+import {gallery as commonGallery} from './content.js';
 
-export function initPortfolio(host) {
+export function initPortfolio(host, gallery = commonGallery) {
   if (!host) return;
   host.classList.add('portfolio-grid');
   const filters=document.createElement('div');
   filters.className='portfolio-filters';filters.setAttribute('role','group');filters.setAttribute('aria-label','Виды работ');
   const categories=[['all','Все работы'],['signs','Вывески'],['navigation','Навигация'],['print','Печать и наклейки'],['stands','Стенды']];
+  if(gallery.some(g=>g.category==='transport')) categories.push(['transport','Автомобили']);
   filters.innerHTML=categories.map(([id,title])=>`<button type="button" data-filter="${id}" aria-pressed="${id==='all'}">${title}</button>`).join('');
   host.before(filters);
   const status=document.createElement('p');status.className='portfolio-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');host.after(status);
